@@ -48,9 +48,7 @@ jobs:
         shell: bash
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.target }}
+        run: rustup target add ${{ matrix.target }}
 
       - name: Restore and save trusted release Rust cache
         uses: Swatinem/rust-cache@v2

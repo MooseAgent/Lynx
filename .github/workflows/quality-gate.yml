@@ -25,9 +25,8 @@ jobs:
       - name: Build and verify frontend
         uses: ./.github/actions/frontend
 
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      - name: Install Rust toolchain
+        run: rustup show
 
       - name: Restore trusted debug Rust cache
         uses: Swatinem/rust-cache@v2
@@ -85,7 +84,8 @@ jobs:
       - name: Build and verify frontend
         uses: ./.github/actions/frontend
 
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust toolchain
+        run: rustup show
 
       - name: Restore trusted debug Rust cache
         uses: Swatinem/rust-cache@v2
@@ -171,7 +171,8 @@ jobs:
       - name: Build and verify frontend
         uses: ./.github/actions/frontend
 
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust toolchain
+        run: rustup show
 
       - name: Restore trusted debug Rust cache
         uses: Swatinem/rust-cache@v2

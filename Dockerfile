@@ -7,13 +7,13 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run verify
 
-FROM rust:1.100.1-slim-trixie AS backend
+FROM rust:1.101.0-slim-trixie AS backend
 RUN apt-get update \
     && apt-get install -y --no-install-recommends musl-tools ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
+COPY Cargo.toml Cargo.lock rust-toolchain.toml build.rs ./
 RUN rustup target add "$(uname -m)-unknown-linux-musl"
-COPY Cargo.toml Cargo.lock build.rs ./
 COPY src ./src
 COPY benches ./benches
 COPY migrations ./migrations

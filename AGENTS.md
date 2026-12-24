@@ -78,6 +78,7 @@ Ranked; earlier wins on conflict. Every rule below serves one.
 - Image = `scratch` plus static musl `/lynx` plus CA bundle. No shell, no loader, no shared library. Runs as uid 1000, read-only, with no capabilities and `no-new-privileges`; external harness starts it that way. Writes no file. New runtime file only if binary cannot run without it. arm64 binary is non-PIE (Rust aarch64 musl has no static-pie); accepted.
 - Binary uses mimalloc on every target (`main.rs`), Microsoft's own bindings pinned to a release tag: musl malloc holds one global lock, and all shipped artifacts share one allocator. Tests and benches link the library, so they keep system allocator.
 - Dependencies latest stable, no unused crate or feature. Test-only crate goes in `[dev-dependencies]`, never behind optional feature.
+- Rust version in `rust-toolchain.toml`, `Cargo.toml` `rust-version`, `Dockerfile`: change together.
 - Current time = `clock::unix_now()`; no other clock reading code. Official actions pinned to `v{major}`. TypeScript follows what `typescript-eslint` accepts.
 - Config = env vars only (`config/mod.rs`), read with `setting`, `choice`, `switch`: value that does not parse stops start, never falls back to default. New var: table in `docs/operations.md`, same commit.
 - Listen address = one `*_ADDR` variable per server, read by `config/listen.rs`; default every interface. `[::]` socket shows IPv4 client as `::ffff:a.b.c.d`: take `to_canonical()` before use.
